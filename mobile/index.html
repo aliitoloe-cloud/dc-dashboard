@@ -263,7 +263,7 @@ body{font-size:15px;background:#f5f6f8}
 <meta name="theme-color" content="#0f2447">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DC Mobile">
 <link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){var _hc=!!navigator.serviceWorker.controller,_rl=0;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_hc&&!_rl){_rl=1;location.reload()}});addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.update&&r.update()}).catch(function(){})})}</script>
 <style id="dc-mobile">
 @media screen{
 html{-webkit-text-size-adjust:100%}
@@ -504,6 +504,7 @@ function setMode(m){mode=m;er.textContent="";
  document.getElementById("gGoT").textContent=m==="in"?"ورود به داشبورد":"ثبت‌نام و ورود"}
 document.getElementById("gTabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setMode(b.dataset.m)});
 document.getElementById("gForm").addEventListener("submit",function(e){e.preventDefault();er.textContent="";
+ try{
  var un=norm(document.getElementById("gu").value),key=un.toLowerCase(),us=ld(KU,{});
  if(!/^[A-Za-z0-9._\-؀-ۿ]{3,24}$/.test(un)){er.textContent="نام کاربری باید ۳ تا ۲۴ کاراکتر باشد (حرف، عدد، نقطه، خط تیره یا زیرخط).";return}
  if(mode==="in"){var r=us[key];if(!r){er.textContent="این نام کاربری روی این دستگاه ثبت نشده است. از تب «ثبت‌نام» حساب بساز.";return}r.last=Date.now();us[key]=r;sv(KU,us);enter({username:r.username,email:r.email,ts:Date.now()});return}
@@ -514,7 +515,7 @@ document.getElementById("gForm").addEventListener("submit",function(e){e.prevent
  for(var k in us){if(us[k].email===em){er.textContent="این ایمیل قبلاً ثبت شده است؛ با نام کاربری «"+us[k].username+"» وارد شو.";return}}
  us[key]={username:un,email:em,created:Date.now(),last:Date.now()};
  if(!sv(KU,us)){er.textContent="ذخیره‌سازی مرورگر در دسترس نیست؛ حالت خصوصی را خاموش کن.";return}
- enter({username:un,email:em,ts:Date.now()})});
+ enter({username:un,email:em,ts:Date.now()})}catch(x){er.textContent="خطای غیرمنتظره: "+(x&&x.message||x)}});
 var u=ld(K,null);
 if(u&&u.username){g.hidden=true;bar(u)}else{document.body.style.overflow="hidden";var us0=ld(KU,{}),ks=Object.keys(us0);if(!ks.length)setMode("up")}
 })();

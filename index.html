@@ -285,7 +285,7 @@ body{font-size:15px;background:#f5f6f8}
 <p class="gn">اطلاعات ثبت‌نام فقط روی همین دستگاه ذخیره می‌شود و به سروری ارسال نمی‌شود. برای ورود روی دستگاه دیگر باید دوباره ثبت‌نام کنی.</p>
 <div class="gf">طراحی و توسعه: <b data-dv></b></div></div>
 </div></div>
-<script>try{if(localStorage.getItem("dc.user"))document.getElementById("gate").hidden=true}catch(e){}</script>
+<script>try{var _u=JSON.parse(localStorage.getItem("dc.user")||"null");if(_u&&_u.username)document.getElementById("gate").hidden=true;else localStorage.removeItem("dc.user")}catch(e){}</script>
 
 <header class="top">
 <div class="top-inner">
@@ -488,7 +488,7 @@ document.getElementById("gForm").addEventListener("submit",function(e){e.prevent
  if(!sv(KU,us)){er.textContent="ذخیره‌سازی مرورگر در دسترس نیست؛ حالت خصوصی را خاموش کن.";return}
  enter({username:un,email:em,ts:Date.now()})}catch(x){er.textContent="خطای غیرمنتظره: "+(x&&x.message||x)}});
 var u=ld(K,null);
-if(u&&u.username){g.hidden=true;bar(u)}else{document.body.style.overflow="hidden";var us0=ld(KU,{}),ks=Object.keys(us0);if(!ks.length)setMode("up")}
+if(u&&u.username){g.hidden=true;document.body.style.overflow="";bar(u)}else{g.hidden=false;g.classList.remove("out");document.body.style.overflow="hidden";var us0=ld(KU,{}),ks=Object.keys(us0);if(!ks.length)setMode("up")}
 })();
 </script>
 <script>

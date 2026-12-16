@@ -1,0 +1,20 @@
+{
+  "name": "درآمدیار | ارزش نسبی ۱۴۰۵",
+  "short_name": "درآمدیار",
+  "description": "متن کتاب ارزش نسبی ۱۴۰۵، آموزش، جستجو و ماشین‌حساب تعرفه",
+  "lang": "fa",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f5fb",
+  "theme_color": "#5b3fd6",
+  "categories": ["medical","productivity","education"],
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
